@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "format": "prettier --write src"
+    "format": "prettier --write src",
+    "build:pages": "ng build --configuration=production --base-href /f_pokedex/"
   },
   "private": true,
   "packageManager": "npm@12.2.3",

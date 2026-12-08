@@ -1,0 +1,61 @@
+name: Deploy
+on:
+  push: #Trigger on push on main branch
+    branches:
+      - main
+  workflow_dispatch: #For testing (manual trigger)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+        #Recover the code of the project
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        #Installs Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Angular application
+        run: npm run build:pages
+
+        #Setup the routes for github as it accepts only statics
+      - name: Configure SPA fallback
+        run: cp dist/pokedex/browser/index.html dist/pokedex/browser/404.html
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+        #Upload the compiled project
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/pokedex/browser
+  #Deploys the website
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
