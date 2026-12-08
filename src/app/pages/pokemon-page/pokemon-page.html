@@ -2,6 +2,8 @@
 
 @if (pokemon.isLoading()) {
   <p class="message">Chargement…</p>
+} @else if (isNotFound()) {
+  <p class="message">Ce Pokémon n'existe pas.</p>
 } @else if (pokemon.error()) {
   <p class="message">Impossible de charger ce Pokémon.</p>
 } @else if (pokemon.hasValue()) {
@@ -18,7 +20,7 @@
 
         <div class="pokemon-types">
           @for (type of details.types; track type) {
-            <span class="pokemon-type">
+            <span [class]="'pokemon-type type-' + type">
               {{ type | titlecase }}
             </span>
           }
