@@ -4,5 +4,12 @@
       <span class="pokeball" aria-hidden="true"></span>
       <span>Pokédex</span>
     </a>
+
+    <a class="team-link" routerLink="/equipe">
+      Mon équipe
+      <span class="team-count" [class.full]="teamStore.isFull()">
+        {{ teamStore.count() }}/{{ teamStore.maxSize }}
+      </span>
+    </a>
   </nav>
 </header>
