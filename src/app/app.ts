@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
-import { HomePage } from './pages/home-page/home-page';
+import {Component} from '@angular/core';
+import {RouterOutlet} from '@angular/router';
+import {Header} from './components/header/header';
 
 @Component({
   selector: 'app-root',
-  imports: [HomePage],
+  imports: [RouterOutlet, Header],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+}

@@ -1,0 +1,60 @@
+<a class="back-link" routerLink="/">← Retour à la liste</a>
+
+@if (pokemon.isLoading()) {
+  <p class="message">Chargement…</p>
+} @else if (pokemon.error()) {
+  <p class="message">Impossible de charger ce Pokémon.</p>
+} @else if (pokemon.hasValue()) {
+  @if (pokemon.value(); as details) {
+    <article class="pokemon-details">
+      <div class="pokemon-identity">
+        <span class="pokemon-id">
+          #{{ details.id | number: '3.0-0' }}
+        </span>
+
+        <h1>{{ details.name | titlecase }}</h1>
+
+        <img [src]="details.image" [alt]="details.name"/>
+
+        <div class="pokemon-types">
+          @for (type of details.types; track type) {
+            <span class="pokemon-type">
+              {{ type | titlecase }}
+            </span>
+          }
+        </div>
+
+        <div class="measurements">
+          <div>
+            <span>Taille</span>
+            <strong>{{ details.height }} m</strong>
+          </div>
+
+          <div>
+            <span>Poids</span>
+            <strong>{{ details.weight }} kg</strong>
+          </div>
+        </div>
+      </div>
+
+      <section class="pokemon-stats">
+        <h2>Statistiques</h2>
+
+        @for (stat of details.stats; track stat.name) {
+          <div class="stat">
+            <div class="stat-header">
+              <span>{{ stat.name | titlecase }}</span>
+              <strong>{{ stat.value }}</strong>
+            </div>
+
+            <progress
+              [value]="stat.value"
+              max="255"
+              [attr.aria-label]="stat.name"
+            ></progress>
+          </div>
+        }
+      </section>
+    </article>
+  }
+}

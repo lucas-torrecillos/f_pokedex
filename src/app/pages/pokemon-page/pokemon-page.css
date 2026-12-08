@@ -1,0 +1,138 @@
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.pokemon-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px;
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 20px;
+  box-shadow: 0 4px 16px #00000010;
+}
+
+.pokemon-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pokemon-id {
+  color: #777777;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: 36px;
+}
+
+.pokemon-identity img {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.pokemon-types {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.pokemon-type {
+  padding: 8px 20px;
+  background-color: #555555;
+  color: white;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.measurements {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #f4f5f7;
+  border-radius: 12px;
+}
+
+.measurements div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.measurements span {
+  color: #777777;
+}
+
+.measurements strong {
+  font-size: 20px;
+}
+
+.pokemon-stats h2 {
+  margin-bottom: 32px;
+}
+
+.stat {
+  margin-bottom: 24px;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #eeeeee;
+}
+
+progress::-webkit-progress-bar {
+  background-color: #eeeeee;
+}
+
+progress::-webkit-progress-value {
+  background-color: #dc2626;
+  border-radius: 8px;
+}
+
+progress::-moz-progress-bar {
+  background-color: #dc2626;
+  border-radius: 8px;
+}
+
+.message {
+  text-align: center;
+  padding: 32px;
+}
+
+@media (max-width: 768px) {
+  .pokemon-details {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 20px;
+  }
+}
