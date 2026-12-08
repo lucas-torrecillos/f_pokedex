@@ -1,0 +1,20 @@
+<h1>Mon équipe</h1>
+<p class="team-summary">{{ teamStore.count() }} / {{ teamStore.maxSize }} Pokémon</p>
+@if (teamStore.isEmpty()) {
+<div class="empty-team">
+  <h2>Ton équipe est vide</h2>
+  <p>Explore le Pokédex pour constituer ton équipe.</p>
+  <a class="explore-button" routerLink="/"> Explorer le Pokédex </a>
+</div>
+} @else {
+<div class="team-grid">
+  <!--Getting the pokemons in the team--->
+  @for (pokemon of teamStore.team(); track pokemon.id) {
+  <div class="team-member">
+    <app-pokemon-card [pokemon]="pokemon" />
+
+    <button class="remove-button" (click)="teamStore.remove(pokemon.id)">Retirer</button>
+  </div>
+  }
+</div>
+}
