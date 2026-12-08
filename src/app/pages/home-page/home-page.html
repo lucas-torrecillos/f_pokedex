@@ -1,0 +1,13 @@
+<h2>Les Pokémon de première génération</h2>
+
+@if (pokemons.isLoading()) {
+  <p>Chargement…</p>
+} @else if (pokemons.error()) {
+  <p>Impossible de charger les Pokémon.</p>
+} @else if (pokemons.hasValue()) {
+  <div class="pokemon-grid">
+    @for (pokemon of pokemons.value(); track pokemon.id) {
+      <app-pokemon-card [pokemon]="pokemon"/>
+    }
+  </div>
+}

@@ -1,14 +1,10 @@
 import { Component } from '@angular/core';
-import { environment } from '../environments/environment';
+import { HomePage } from './pages/home-page/home-page';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [HomePage],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
-  constructor() {
-    console.log(environment.apiUrl);
-  }
-}
+export class App {}
