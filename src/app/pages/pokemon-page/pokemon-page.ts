@@ -4,6 +4,8 @@ import { RouterLink } from '@angular/router';
 import { PokemonApi } from '../../services/pokemon-api';
 import { computed } from '@angular/core';
 import { PokemonNotFoundError } from '../../errors/pokemon-not-found';
+import { TeamStore } from '../../stores/team-store';
+import { Pokemon } from '../../models/pokemon';
 
 @Component({
   selector: 'app-pokemon-page',
@@ -19,4 +21,14 @@ export class PokemonPage {
     loader: ({ params }) => this.pokemonApi.getPokemonByName(params),
   });
   readonly isNotFound = computed(() => this.pokemon.error() instanceof PokemonNotFoundError);
+
+  readonly teamStore = inject(TeamStore); //Import the store
+  toggleTeam(pokemon: Pokemon): void {
+    //To make one button two usages in the store
+    if (this.teamStore.contains(pokemon.id)) {
+      this.teamStore.remove(pokemon.id);
+    } else {
+      this.teamStore.add(pokemon);
+    }
+  }
 }

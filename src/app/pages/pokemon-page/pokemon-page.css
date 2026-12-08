@@ -213,3 +213,34 @@ progress::-moz-progress-bar {
   background-color: #d685ad;
   color: #242424;
 }
+
+.team-button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: #dc2626;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.team-button:hover {
+  background-color: #b91c1c;
+}
+
+.team-button.remove {
+  background-color: #374151;
+}
+
+.team-button.remove:hover {
+  background-color: #1f2937;
+}
+
+.team-button:disabled {
+  background-color: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+}

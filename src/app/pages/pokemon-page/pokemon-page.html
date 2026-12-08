@@ -32,6 +32,15 @@
         <strong>{{ details.weight }} kg</strong>
       </div>
     </div>
+    <button
+      class="team-button"
+      [class.remove]="teamStore.contains(details.id)"
+      [disabled]="teamStore.isFull() && !teamStore.contains(details.id)"
+      (click)="toggleTeam(details)"
+    >
+      @if (teamStore.contains(details.id)) { Retirer de l'équipe } @else if (teamStore.isFull()) {
+      Équipe complète } @else { Ajouter à l'équipe }
+    </button>
   </div>
 
   <section class="pokemon-stats">
