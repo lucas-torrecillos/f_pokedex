@@ -1,7 +1,7 @@
-import {Component, input} from '@angular/core';
-import {Pokemon} from '../../models/pokemon';
-import {DecimalPipe, TitleCasePipe} from '@angular/common';
-import {RouterLink} from '@angular/router';
+import { Component, input } from '@angular/core';
+import { Pokemon } from '../../models/pokemon';
+import { DecimalPipe, TitleCasePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-pokemon-card',

@@ -1,19 +1,19 @@
-import {Injectable} from '@angular/core';
-import {environment} from '../../environments/environment';
-import {Pokemon, PokemonApiResponse} from '../models/pokemon';
+import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { Pokemon, PokemonApiResponse } from '../models/pokemon';
 
-import {PokemonDetails, PokemonDetailsApiResponse} from '../models/pokemon-details';
+import { PokemonDetails, PokemonDetailsApiResponse } from '../models/pokemon-details';
 
-import {PokemonNotFoundError} from '../errors/pokemon-not-found';
+import { PokemonNotFoundError } from '../errors/pokemon-not-found';
 
 //To make it available from anywhere in the app
 @Injectable({
   providedIn: 'root',
 })
-
 export class PokemonApi {
   private readonly apiUrl = environment.apiUrl;
-  private readonly spriteUrl = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
+  private readonly spriteUrl =
+    'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
 
   async getPokemons(): Promise<Pokemon[]> {
     const response = await fetch(`${this.apiUrl}/pokemon?limit=151`);
@@ -32,9 +32,7 @@ export class PokemonApi {
   }
   //Get a pokemon with his name
   async getPokemonByName(name: string): Promise<PokemonDetails> {
-    const response = await fetch(
-      `${this.apiUrl}/pokemon/${encodeURIComponent(name)}`
-    );
+    const response = await fetch(`${this.apiUrl}/pokemon/${encodeURIComponent(name)}`);
     if (response.status === 404) {
       throw new PokemonNotFoundError(name);
     }
@@ -58,5 +56,4 @@ export class PokemonApi {
       })),
     };
   }
-
 }

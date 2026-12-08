@@ -1,6 +1,6 @@
-import {Component, inject, resource} from '@angular/core';
-import {PokemonApi} from '../../services/pokemon-api';
-import {PokemonCard} from '../../components/pokemon-card/pokemon-card';
+import { Component, inject, resource } from '@angular/core';
+import { PokemonApi } from '../../services/pokemon-api';
+import { PokemonCard } from '../../components/pokemon-card/pokemon-card';
 
 @Component({
   selector: 'app-home-page',

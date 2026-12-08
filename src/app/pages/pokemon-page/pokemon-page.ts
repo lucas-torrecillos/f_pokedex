@@ -1,9 +1,9 @@
-import {Component, inject, input, resource} from '@angular/core';
-import {DecimalPipe, TitleCasePipe} from '@angular/common';
-import {RouterLink} from '@angular/router';
-import {PokemonApi} from '../../services/pokemon-api';
-import {computed} from '@angular/core';
-import {PokemonNotFoundError} from '../../errors/pokemon-not-found';
+import { Component, inject, input, resource } from '@angular/core';
+import { DecimalPipe, TitleCasePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { PokemonApi } from '../../services/pokemon-api';
+import { computed } from '@angular/core';
+import { PokemonNotFoundError } from '../../errors/pokemon-not-found';
 
 @Component({
   selector: 'app-pokemon-page',
@@ -16,9 +16,7 @@ export class PokemonPage {
   readonly name = input.required<string>();
   readonly pokemon = resource({
     params: () => this.name(),
-    loader: ({params}) => this.pokemonApi.getPokemonByName(params),
+    loader: ({ params }) => this.pokemonApi.getPokemonByName(params),
   });
-  readonly isNotFound = computed(
-    () => this.pokemon.error() instanceof PokemonNotFoundError
-  );
+  readonly isNotFound = computed(() => this.pokemon.error() instanceof PokemonNotFoundError);
 }

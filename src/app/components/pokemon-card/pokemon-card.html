@@ -1,9 +1,7 @@
 <a class="pokemon-card" [routerLink]="['/pokemon', pokemon().name]">
-  <img [src]="pokemon().image" [alt]="pokemon().name"/>
+  <img [src]="pokemon().image" [alt]="pokemon().name" />
 
-  <span class="pokemon-id">
-    #{{ pokemon().id | number: '3.0-0' }}
-  </span>
+  <span class="pokemon-id"> #{{ pokemon().id | number: '3.0-0' }} </span>
 
   <h2>{{ pokemon().name | titlecase }}</h2>
 </a>
